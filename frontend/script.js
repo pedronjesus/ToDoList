@@ -1,77 +1,132 @@
 // ===============================
-// 🎯 DESAFIO 7 (JS)
-// 👉 Selecionar elementos do DOM
+// SELETORES
 // ===============================
-const input = document.querySelector("input");
-const btnAdd = document.querySelector(".btn-add");
+
+const form = document.querySelector(".add-task-form");
+const input = document.querySelector(".add-task-input");
 const tasksContainer = document.querySelector(".tasks");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const statsNumbers = document.querySelectorAll(".card-number");
 
 // ===============================
-// ESTADO
+// ESTADO DA APLICAÇÃO
 // ===============================
+
 let tasks = [];
-
+let currentFilter = "todas";
 
 // ===============================
-// 🎯 DESAFIO 8 (JS)
-// 👉 Criar função addTask()
+// ADICIONAR TAREFA
 // ===============================
+
 function addTask() {
+  const text = input.value.trim();
+  if (text === "") return;
 
-    // 1. pegar valor do input
+  tasks.push({
+    id: Date.now(),
+    text,
+    completed: false,
+  });
 
-    // 2. validar vazio
-
-    // 3. criar objeto tarefa
-    // dica: { id, text, completed }
-
-    // 4. adicionar no array
-
-    // 5. limpar input
-
-    // 6. chamar renderTasks()
+  input.value = "";
+  renderTasks();
 }
 
+// ===============================
+// RENDERIZAR TAREFAS
+// ===============================
 
-// ===============================
-// 🎯 DESAFIO 9 (JS)
-// 👉 Renderizar tarefas
-// ===============================
 function renderTasks() {
+  tasksContainer.innerHTML = "";
 
-    // limpar container
+  let filteredTasks = tasks;
 
-    // percorrer tasks
+  if (currentFilter === "ativas") {
+    filteredTasks = tasks.filter(task => !task.completed);
+  }
 
-    // criar elemento div
+  if (currentFilter === "completas") {
+    filteredTasks = tasks.filter(task => task.completed);
+  }
 
-    // adicionar checkbox + texto
+  filteredTasks.forEach(task => {
+    const li = document.createElement("li");
+    li.classList.add("task-item");
 
-    // adicionar no DOM
+    if (task.completed) {
+      li.classList.add("completed");
+    }
+
+    li.innerHTML = `
+      <input type="checkbox" class="task-checkbox" ${task.completed ? "checked" : ""}>
+      <span class="task-text">${task.text}</span>
+    `;
+
+    // Checkbox
+    const checkbox = li.querySelector(".task-checkbox");
+
+    checkbox.addEventListener("change", () => {
+      task.completed = checkbox.checked;
+      renderTasks();
+    });
+
+    // Remover tarefa (duplo clique)
+    li.addEventListener("dblclick", () => {
+      tasks = tasks.filter(t => t.id !== task.id);
+      renderTasks();
+    });
+
+    tasksContainer.appendChild(li);
+  });
+
+  updateStats();
 }
 
+// ===============================
+// ATUALIZAR CARDS
+// ===============================
+
+function updateStats() {
+  const total = tasks.length;
+  const completed = tasks.filter(t => t.completed).length;
+  const active = total - completed;
+
+  statsNumbers[0].textContent = total;
+  statsNumbers[1].textContent = active;
+  statsNumbers[2].textContent = completed;
+}
 
 // ===============================
-// 🎯 DESAFIO 10 (JS)
-// 👉 Marcar como concluída
+// FILTROS
 // ===============================
-// Dica: usar addEventListener("change")
 
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
 
-// ===============================
-// 🎯 DESAFIO 11 (JS)
-// 👉 Remover tarefa
-// ===============================
-// Dica: usar filter()
+    const text = button.textContent.toLowerCase();
 
+    if (text.includes("todas")) currentFilter = "todas";
+    if (text.includes("ativas")) currentFilter = "ativas";
+    if (text.includes("completas")) currentFilter = "completas";
+
+    renderTasks();
+  });
+});
 
 // ===============================
 // EVENTOS
 // ===============================
-btnAdd.addEventListener("click", addTask);
 
-input.addEventListener("keypress", (e) => {
-    if (e.key === "Enter") {
-        addTask();
-    }
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  addTask();
 });
+
+// ===============================
+// INICIALIZAÇÃO
+// ===============================
+
+renderTasks();

@@ -232,7 +232,7 @@ body {
 
 .add-task-button:active {
 
-  transform: translateY(0);
+  transform: translateY(-1px);
   background: linear-gradient(90deg, var(--primary-600), var(--primary-700));
 
 }
@@ -248,8 +248,8 @@ body {
   display: flex;
   align-items: center;
   border: 1px solid var(--divider);
-  border-radius: var(--radius-12);   /* ESPECIFICAÇÃO */
-  padding: 10px 16px;                /* ESPECIFICAÇÃO */
+  border-radius: var(--radius-12);   
+  padding: 10px 16px;                
   background: linear-gradient(180deg, #0b1220, #0a1120);
   margin: 20px 0 12px;
 
@@ -277,7 +277,7 @@ body {
   background: #0f1a33;
   border: 1px solid #1b2a4a;
   color: #cfd8ff;
-  padding: 10px 0;             /* altura consistente */
+  padding: 10px 0;             
   border-radius: 999px;
   font-weight: 700;
   font-size: 14px;
@@ -291,8 +291,17 @@ body {
 }
 ``
 
-.filter-btn:hover { background: #132247; border-color: #2a4480; }
-.filter-btn:active { transform: translateY(1px); }
+.filter-btn:hover {
+  
+  background: #132247; border-color: #2a4480;
+
+}
+
+.filter-btn:active {
+
+   transform: translateY(-1px); 
+  }
+
 .filter-btn.active,
 
 .filter-btn[aria-pressed="true"] {
