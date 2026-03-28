@@ -1,5 +1,5 @@
 // ===============================
-// SELETORES
+// SELETORES -- 
 // ===============================
 
 const form = document.querySelector(".add-task-form");
