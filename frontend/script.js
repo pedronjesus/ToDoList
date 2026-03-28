@@ -32,7 +32,7 @@ function addTask() {
   input.value = "";
   renderTasks();
 }
-
+s
 // ===============================
 // RENDERIZAR TAREFAS
 // ===============================
